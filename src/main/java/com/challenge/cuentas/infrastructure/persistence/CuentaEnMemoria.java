@@ -38,4 +38,10 @@ public class CuentaEnMemoria implements CuentaRepository {
                 .filter(c -> c.numero().valor().equals(numero.valor()))
                 .findFirst();
     }
+
+    @Override
+    public List<Cuenta> buscarPorEstado(String estado){
+        return CUENTAS.stream()
+        .filter(c-> c.estado().toString().equals(estado)).toList();
+    }
 }
