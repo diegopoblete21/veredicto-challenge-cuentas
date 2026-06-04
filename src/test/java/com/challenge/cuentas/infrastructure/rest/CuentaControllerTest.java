@@ -1,6 +1,7 @@
 package com.challenge.cuentas.infrastructure.rest;
 
 import com.challenge.cuentas.application.ports.input.ConsultarCuentaUseCase;
+import com.challenge.cuentas.application.service.ConsultarSaldoUfService;
 import com.challenge.cuentas.domain.exception.CuentaNotFoundException;
 import com.challenge.cuentas.domain.model.Cuenta;
 import com.challenge.cuentas.domain.model.NumeroCuenta;
@@ -8,7 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
@@ -25,8 +26,10 @@ class CuentaControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    @MockBean
+    @MockitoBean 
     private ConsultarCuentaUseCase consultarCuenta;
+    @MockitoBean
+    private ConsultarSaldoUfService consultarSaldoUfService;
 
     @Test
     @DisplayName("GET cuenta existente devuelve 200")

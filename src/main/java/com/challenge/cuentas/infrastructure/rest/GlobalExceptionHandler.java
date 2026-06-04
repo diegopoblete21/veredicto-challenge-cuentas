@@ -1,6 +1,9 @@
 package com.challenge.cuentas.infrastructure.rest;
 
 import com.challenge.cuentas.domain.exception.CuentaNotFoundException;
+import com.challenge.cuentas.domain.exception.EstadoInvalidoException;
+import com.challenge.cuentas.domain.exception.ServicioException;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -27,6 +30,15 @@ public class GlobalExceptionHandler {
         return cuerpo(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
+    @ExceptionHandler(EstadoInvalidoException.class)
+    public ResponseEntity<Map<String, Object>> estadoInvalido(EstadoInvalidoException e) {
+        return cuerpo(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+        @ExceptionHandler(ServicioException.class)
+    public ResponseEntity<Map<String, Object>> servicioFalla(ServicioException e) {
+        return cuerpo(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
     private ResponseEntity<Map<String, Object>> cuerpo(HttpStatus status, String mensaje) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", OffsetDateTime.now().toString());

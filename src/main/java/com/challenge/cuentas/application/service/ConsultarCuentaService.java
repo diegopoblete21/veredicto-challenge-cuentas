@@ -3,8 +3,13 @@ package com.challenge.cuentas.application.service;
 import com.challenge.cuentas.application.ports.input.ConsultarCuentaUseCase;
 import com.challenge.cuentas.application.ports.output.CuentaRepository;
 import com.challenge.cuentas.domain.exception.CuentaNotFoundException;
+import com.challenge.cuentas.domain.exception.EstadoInvalidoException;
 import com.challenge.cuentas.domain.model.Cuenta;
 import com.challenge.cuentas.domain.model.NumeroCuenta;
+
+import java.util.Arrays;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 /**
@@ -25,5 +30,15 @@ public class ConsultarCuentaService implements ConsultarCuentaUseCase {
     public Cuenta consultar(NumeroCuenta numero) {
         return repositorio.buscarPor(numero)
                 .orElseThrow(() -> new CuentaNotFoundException(numero));
+    }
+
+    @Override
+    public List <Cuenta> consultarPorEstado(String estado){
+        boolean estadoValido = Arrays.stream(Cuenta.Estado.values())
+        .anyMatch(e -> e.name().equalsIgnoreCase(estado));
+        if(!estadoValido){
+            throw new EstadoInvalidoException(estado);
+        }
+        return repositorio.buscarPorEstado(estado);
     }
 }
